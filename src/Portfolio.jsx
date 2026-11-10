@@ -1408,6 +1408,16 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
             <Chip>
               Completed
             </Chip>
+
+            <a
+              href="https://drive.google.com/file/d/1ZQgWBaL__WCqUKCbRBy79EWxBmHq3YhK/view?usp=drivesdk"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black rounded-xl shadow-md hover:scale-105 transition-transform font-medium"
+            >
+              View Certificate
+              <ArrowRight className="w-5 h-5" />
+            </a>
           </div>
 
         </Card>
