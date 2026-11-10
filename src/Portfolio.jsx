@@ -246,6 +246,19 @@ export default function Portfolio() {
     },
 
     {
+      group: "Front-End Development",
+      items: [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Lucide React",
+      ],
+    },
+
+    {
       group: "Full-Stack .NET",
       items: [
         "C#",
@@ -254,9 +267,6 @@ export default function Portfolio() {
         "ASP.NET Core Web API",
         "ASP.NET Core MVC",
         "SQL Server",
-        "HTML5",
-        "CSS3",
-        "JavaScript",
         "Git",
         "GitHub",
         "Docker",
@@ -839,6 +849,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                     </p>
                     <ul className="mt-2 space-y-2 list-disc list-inside">
                       <li>Completed Front-End Bootcamps – Round 1 and Advanced.</li>
+                      <li>Completed the Front-end Bootcamp at Creativa Hub Damanhour, totaling 35 training hours from September 15 to 20, 2026.</li>
                       <li>Completed the Back-End Bootcamp with practical web development training.</li>
                     </ul>
                   </div>
