@@ -1332,6 +1332,8 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
         subtitle="Professional certifications"
       >
 
+        <div className="grid md:grid-cols-2 gap-6">
+
         <Card>
 
           <h3 className="font-semibold text-lg">
@@ -1372,6 +1374,34 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
           </div>
 
         </Card>
+
+        <Card>
+
+          <h3 className="font-semibold text-lg">
+            Front-end Bootcamp
+          </h3>
+
+          <p className="mt-2 text-sm text-muted-foreground">
+            Certificate of Attendance — Creativa Hub Damanhour
+          </p>
+
+          <p className="mt-1 text-sm text-muted-foreground">
+            35 Training Hours · September 15–20, 2026
+          </p>
+
+          <p className="mt-1 text-sm text-muted-foreground">
+            Certificate Date: September 20, 2026
+          </p>
+
+          <div className="mt-4 flex flex-wrap gap-3 items-center">
+            <Chip>
+              Completed
+            </Chip>
+          </div>
+
+        </Card>
+
+        </div>
 
       </Section>
 
