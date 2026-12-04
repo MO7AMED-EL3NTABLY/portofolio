@@ -1,3 +1,38 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased selection:bg-[#D97742]/25 selection:text-[#F4F2ED];
+  }
+}
+
+/* Subtle architectural grid texture for Hero */
+.editorial-grid {
+  background-image: radial-gradient(rgba(158, 155, 147, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .editorial-grid {
+  background-image: radial-gradient(rgba(230, 213, 184, 0.08) 1px, transparent 1px);
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(158, 155, 147, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D97742;
+}
