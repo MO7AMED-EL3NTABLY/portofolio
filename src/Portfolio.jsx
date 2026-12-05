@@ -30,6 +30,7 @@ import {
   Sun,
   Moon,
   Download,
+  FileText,
   ChevronDown,
 } from "lucide-react";
 
@@ -99,6 +100,7 @@ export default function Portfolio() {
   const [showTopBtn, setShowTopBtn] = useState(false);
   const [lightboxImage, setLightboxImage] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [cvMenuOpen, setCvMenuOpen] = useState(false);
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return true;
@@ -164,6 +166,15 @@ export default function Portfolio() {
       observer.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    if (!cvMenuOpen) return;
+    const onDocClick = (e) => {
+      if (!e.target.closest("[data-cv-menu]")) setCvMenuOpen(false);
+    };
+    document.addEventListener("click", onDocClick);
+    return () => document.removeEventListener("click", onDocClick);
+  }, [cvMenuOpen]);
 
   useEffect(() => {
     if (!lightboxImage) return;
@@ -338,9 +349,12 @@ export default function Portfolio() {
     liveUrl: "https://medora.runasp.net",
     githubUrl:
       "https://github.com/MO7AMED-EL3NTABLY/Graduation-Project-Full-Stack.net-DEPI-R5",
-    // Add your Medora screenshots in public/elantably_images/ and list them here:
-    // images: ["/elantably_images/medora_1.png", "/elantably_images/medora_2.png"],
-    images: [],
+    images: [
+      { src: "/elantably_images/medora_1.png", label: "Medora — Landing Page" },
+      { src: "/elantably_images/medora_2.png", label: "Medora — Role Dashboard" },
+      { src: "/elantably_images/medora_3.png", label: "Medora — Real-Time Chat & Support" },
+      { src: "/elantably_images/medora_4.png", label: "Medora — Booking & Dark Mode" },
+    ],
     description:
       "A full-stack bilingual (Arabic/English) healthcare platform built from scratch with ASP.NET Core 8 MVC, Entity Framework Core 8, SQL Server, and SignalR to manage real-world clinic operations end to end — from doctor verification and capacity-aware booking to digital prescriptions, real-time doctor–patient communication, automated reminders, and an AI patient assistant.",
     metrics: [
@@ -647,14 +661,64 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="/elantably_files/Mohamed-Elantably-Data-Analyst.pdf"
-                  download
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#181815] hover:bg-[#2c2c27] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:hover:bg-[#E6D5B8] dark:text-[#0E0E0C] font-semibold text-sm transition-colors"
-                >
-                  <Download className="w-4 h-4" />
-                  Download CV
-                </a>
+                <div className="relative" data-cv-menu>
+                  <button
+                    type="button"
+                    onClick={() => setCvMenuOpen((open) => !open)}
+                    aria-expanded={cvMenuOpen}
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#181815] hover:bg-[#2c2c27] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:hover:bg-[#E6D5B8] dark:text-[#0E0E0C] font-semibold text-sm transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download CV</span>
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform ${
+                        cvMenuOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {cvMenuOpen && (
+                    <div className="absolute left-0 mt-2 w-72 rounded-2xl border border-[#E6E2D8] dark:border-[#2A2A24] bg-white dark:bg-[#161613] shadow-xl p-2 z-50">
+                      {[
+                        {
+                          label: "Full-Stack .NET Developer",
+                          sub: "ATS Resume · .NET, React & PHP",
+                          href: "/elantably_files/Mohamed-Elantably-FullStack-DotNet-CV.pdf",
+                        },
+                        {
+                          label: "Data Analyst",
+                          sub: "Power BI, SQL, Python & Excel",
+                          href: "/elantably_files/Mohamed-Elantably-Data-Analyst.pdf",
+                        },
+                        {
+                          label: "Full-Stack .NET & Data Analyst",
+                          sub: "ATS Combined Resume · Both Tracks",
+                          href: "/elantably_files/Mohamed-Elantably-FullStack-Data-CV.pdf",
+                        },
+                      ].map((cv) => (
+                        <a
+                          key={cv.href}
+                          href={cv.href}
+                          download
+                          onClick={() => setCvMenuOpen(false)}
+                          className="flex items-start gap-3 rounded-xl px-3 py-2.5 hover:bg-[#F7F5F0] dark:hover:bg-[#22221D] transition-colors"
+                        >
+                          <span className="mt-0.5 w-8 h-8 rounded-lg bg-[#B85627]/12 dark:bg-[#D97742]/15 text-[#B85627] dark:text-[#D97742] flex items-center justify-center shrink-0">
+                            <FileText className="w-4 h-4" />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="block text-xs sm:text-sm font-bold text-[#181815] dark:text-[#F4F2ED]">
+                              {cv.label}
+                            </span>
+                            <span className="block text-[11px] text-[#615E57] dark:text-[#9E9B93]">
+                              {cv.sub}
+                            </span>
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
 
                 <a
                   href={linkedin}
@@ -1030,26 +1094,30 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                 {medoraProject.description}
               </p>
 
-              {/* Optional Medora Screenshots Gallery */}
+              {/* Medora Screenshots Gallery (auto-hides any image not yet added) */}
               {medoraProject.images && medoraProject.images.length > 0 && (
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {medoraProject.images.map((imgSrc, idx) => (
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {medoraProject.images.map((item, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() =>
                         setLightboxImage({
-                          src: imgSrc,
-                          alt: `Medora Platform Screenshot ${idx + 1}`,
+                          src: item.src,
+                          alt: item.label,
                         })
                       }
                       className="group relative overflow-hidden rounded-xl border border-[#E6E2D8] dark:border-[#262621] bg-[#F7F5F0] dark:bg-[#10100E] focus:outline-none"
                     >
                       <img
-                        src={imgSrc}
-                        alt={`Medora Platform Screenshot ${idx + 1}`}
+                        src={item.src}
+                        alt={item.label}
                         loading="lazy"
-                        className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          const btn = e.currentTarget.closest("button");
+                          if (btn) btn.style.display = "none";
+                        }}
+                        className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
                         <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
