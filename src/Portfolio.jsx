@@ -4,7 +4,9 @@ import {
   Mail,
   MapPin,
   Phone,
-  Calendar,
+  Copy,
+  Check,
+  ZoomIn,
   ArrowRight,
   ArrowUp,
   Database,
@@ -95,6 +97,8 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("home");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const [darkMode, setDarkMode] = useState(() => {
     if (typeof window === "undefined") return true;
@@ -161,6 +165,26 @@ export default function Portfolio() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setLightboxImage(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [lightboxImage]);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(email).then(() => {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    }).catch(() => {});
+  };
+
   const scrollToSection = (id) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
@@ -179,7 +203,6 @@ export default function Portfolio() {
   const location = "Kafr Elsheikh, Egypt";
   const email = "m.saeid2690@gmail.com";
   const phone = "01119488149";
-  const dob = "Feb 21, 2005";
   const linkedin = "https://www.linkedin.com/in/mohamed--elantably";
   const githubProfile = "https://github.com/MO7AMED-EL3NTABLY";
   const whatsapp = "https://wa.me/qr/TF72DTJFP6ZHF1";
@@ -260,6 +283,7 @@ export default function Portfolio() {
     },
     {
       group: "Data Analysis",
+      accent: true,
       items: [
         "Microsoft Excel",
         "Power BI",
@@ -279,6 +303,7 @@ export default function Portfolio() {
     },
     {
       group: "Front-End Development",
+      accent: true,
       items: [
         "HTML5",
         "CSS3",
@@ -292,6 +317,7 @@ export default function Portfolio() {
     },
     {
       group: "Soft Skills & Languages",
+      accent: true,
       items: [
         "Teamwork",
         "Problem Solving",
@@ -312,6 +338,9 @@ export default function Portfolio() {
     liveUrl: "https://medora.runasp.net",
     githubUrl:
       "https://github.com/MO7AMED-EL3NTABLY/Graduation-Project-Full-Stack.net-DEPI-R5",
+    // Add your Medora screenshots in public/elantably_images/ and list them here:
+    // images: ["/elantably_images/medora_1.png", "/elantably_images/medora_2.png"],
+    images: [],
     description:
       "A full-stack bilingual (Arabic/English) healthcare platform built from scratch with ASP.NET Core 8 MVC, Entity Framework Core 8, SQL Server, and SignalR to manage real-world clinic operations end to end — from doctor verification and capacity-aware booking to digital prescriptions, real-time doctor–patient communication, automated reminders, and an AI patient assistant.",
     metrics: [
@@ -356,6 +385,7 @@ export default function Portfolio() {
   const dataProjects = [
     {
       name: "Graduation Project — UK Railway Refund & Delay Analysis",
+      badge: "DEPI Round 3 Graduation Project · Team Project",
       blurb: `A team-based end-to-end Business Intelligence project analyzing UK railway journeys, ticket transactions, refund behavior, and operational delays.
 
 The project included data cleaning, ETL, data modeling, and Power BI visualization to uncover refund patterns, identify loss-making routes, and evaluate operational performance.`,
@@ -370,6 +400,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
     },
     {
       name: "CRM Database System (BRD + Use Case + SQL DDL)",
+      badge: "Database Design · SQL Architecture",
       blurb:
         "Designed a complete CRM database with normalization and constraints covering customers, orders, products, and marketing campaigns.",
       link: "https://docs.google.com/document/d/1e74jsKxxhnCPd2bRTmtaop6MTOtrk9fKXucbLLtVb7Y/edit?usp=sharing",
@@ -381,6 +412,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
     },
     {
       name: "Salary Data Analysis — San Francisco (2011–2014)",
+      badge: "Python Exploratory Analysis",
       blurb:
         "Analyzed salary dataset using Python (pandas, matplotlib) to extract pay patterns and job title trends.",
       link: "https://colab.research.google.com/drive/1WzWmNY5oud8727f8dAwaYOjZmCL9G6yL?usp=sharing",
@@ -392,6 +424,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
     },
     {
       name: "Titanic Data Analysis & Survival Prediction",
+      badge: "Machine Learning · Random Forest",
       blurb: `Analyzed the Titanic dataset using Pandas, Matplotlib, and Seaborn to uncover survival patterns:
 • Data Cleaning & EDA (survival by gender, class, and age)
 • Feature Engineering & Random Forest classifier
@@ -402,6 +435,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
     },
     {
       name: "IMDb Top 1000 Movies: Exploratory Data Analysis",
+      badge: "Data Visualization · Interactive Plotly",
       blurb: `Exploratory data analysis on the IMDb Top 1000 movies dataset using Python:
 • Handled missing values and duplicates with Pandas
 • Distribution plots, Word Clouds, and interactive Plotly revenue vs. ratings chart.`,
@@ -411,6 +445,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
     },
     {
       name: "Netflix Data Analysis",
+      badge: "Data Cleaning & Trend Analysis",
       blurb: `Cleaned and analyzed the Netflix movies and TV shows dataset using Python:
 • Classified content types (Movies vs. TV Shows)
 • Analyzed global distribution by country, release year, and genre Word Clouds.`,
@@ -588,14 +623,23 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                   <MapPin className="w-3.5 h-3.5 mr-1.5 text-[#B85627] dark:text-[#D97742]" />
                   {location}
                 </Chip>
-                <Chip>
-                  <Calendar className="w-3.5 h-3.5 mr-1.5 text-[#B85627] dark:text-[#D97742]" />
-                  {dob}
-                </Chip>
-                <Chip>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  title="Click to copy email"
+                  className="inline-flex items-center rounded-full border border-[#E6E2D8] dark:border-[#2A2A24] bg-[#F7F5F0] dark:bg-[#1C1C18] hover:border-[#B85627] dark:hover:border-[#D97742] px-3 py-1 text-xs sm:text-sm font-medium leading-5 text-[#45433E] dark:text-[#CFCBC2] transition-colors"
+                >
                   <Mail className="w-3.5 h-3.5 mr-1.5 text-[#B85627] dark:text-[#D97742]" />
-                  {email}
-                </Chip>
+                  <span>{email}</span>
+                  {copiedEmail ? (
+                    <span className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-[#B85627] dark:text-[#D97742]">
+                      <Check className="w-3.5 h-3.5" />
+                      Copied
+                    </span>
+                  ) : (
+                    <Copy className="w-3.5 h-3.5 ml-2 opacity-60" />
+                  )}
+                </button>
                 <Chip>
                   <Phone className="w-3.5 h-3.5 mr-1.5 text-[#B85627] dark:text-[#D97742]" />
                   {phone}
@@ -632,6 +676,25 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                   GitHub
                 </a>
               </div>
+
+              {/* Achievement Highlights Bar */}
+              <div className="mt-9 pt-6 border-t border-[#E6E2D8] dark:border-[#22221D] grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {[
+                  ["2", "DEPI Tracks"],
+                  ["10+", "Projects Built"],
+                  ["1 Live", "Production App"],
+                  ["3", "Certifications"],
+                ].map(([val, lbl]) => (
+                  <div key={lbl}>
+                    <div className="text-xl sm:text-2xl font-extrabold text-[#B85627] dark:text-[#D97742]">
+                      {val}
+                    </div>
+                    <div className="text-xs font-medium text-[#615E57] dark:text-[#9E9B93]">
+                      {lbl}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             {/* Profile Image — Crisp Architectural Frame */}
@@ -644,8 +707,13 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
               <div className="relative mx-auto max-w-sm md:max-w-none">
                 <div className="aspect-square rounded-3xl border border-[#E6E2D8] dark:border-[#2A2A24] bg-white dark:bg-[#161613] p-3 shadow-xl">
                   <img
-                    src="/elantably_images/image 1.png"
+                    src="/elantably_images/profile.webp"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/elantably_images/image 1.png";
+                    }}
                     alt={name}
+                    loading="eager"
                     className="w-full h-full object-cover rounded-2xl"
                   />
                 </div>
@@ -786,12 +854,12 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                   </ul>
                 </div>
 
-                <div className="relative pl-5 border-l-2 border-[#D8D3C8] dark:border-[#32322B]">
+                <div className="relative pl-5 border-l-2 border-[#B85627]/60 dark:border-[#D97742]/60">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-bold text-[#181815] dark:text-[#F4F2ED]">
                       Creativa Hub Damanhour Bootcamps
                     </p>
-                    <Chip>Completed</Chip>
+                    <Chip accent>Completed</Chip>
                   </div>
                   <ul className="mt-3 space-y-1.5 text-sm text-[#45433E] dark:text-[#CFCBC2] list-disc list-inside leading-6">
                     <li>
@@ -806,12 +874,12 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                   </ul>
                 </div>
 
-                <div className="relative pl-5 border-l-2 border-[#D8D3C8] dark:border-[#32322B]">
+                <div className="relative pl-5 border-l-2 border-[#B85627]/60 dark:border-[#D97742]/60">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-bold text-[#181815] dark:text-[#F4F2ED]">
                       Digital Egypt Pioneers Initiative (DEPI) — Round 3
                     </p>
-                    <Chip>Data Analysis Specialist · Completed</Chip>
+                    <Chip accent>Data Analysis Specialist · Completed</Chip>
                   </div>
                   <ul className="mt-3 space-y-1.5 text-sm text-[#45433E] dark:text-[#CFCBC2] list-disc list-inside leading-6">
                     <li>
@@ -875,7 +943,7 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
         >
           <div className="grid md:grid-cols-2 gap-6">
             {skills.map((sg) => (
-              <Card key={sg.group}>
+              <Card key={sg.group} className="border-[#B85627]/35 dark:border-[#D97742]/40">
                 <h3 className="font-bold text-lg text-[#181815] dark:text-[#F4F2ED]">
                   {sg.group}
                 </h3>
@@ -962,6 +1030,35 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                 {medoraProject.description}
               </p>
 
+              {/* Optional Medora Screenshots Gallery */}
+              {medoraProject.images && medoraProject.images.length > 0 && (
+                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {medoraProject.images.map((imgSrc, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() =>
+                        setLightboxImage({
+                          src: imgSrc,
+                          alt: `Medora Platform Screenshot ${idx + 1}`,
+                        })
+                      }
+                      className="group relative overflow-hidden rounded-xl border border-[#E6E2D8] dark:border-[#262621] bg-[#F7F5F0] dark:bg-[#10100E] focus:outline-none"
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={`Medora Platform Screenshot ${idx + 1}`}
+                        loading="lazy"
+                        className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                        <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {/* Key Metrics Strip */}
               <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {medoraProject.metrics.map((m) => (
@@ -1018,31 +1115,52 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.04 }}
                 >
-                  <Card className="h-full flex flex-col">
-                    <h3 className="font-bold text-base sm:text-lg text-[#181815] dark:text-[#F4F2ED]">
-                      {p.name}
-                    </h3>
+                  <Card className="h-full flex flex-col border-[#B85627]/35 dark:border-[#D97742]/40">
+                    <div>
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[#B85627]/12 dark:bg-[#D97742]/15 text-[#9A441C] dark:text-[#E6A37A] px-3 py-1 text-xs font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#B85627] dark:bg-[#D97742]" />
+                        {p.badge}
+                      </span>
+                      <h3 className="mt-3 font-bold text-lg sm:text-xl text-[#181815] dark:text-[#F4F2ED]">
+                        {p.name}
+                      </h3>
+                    </div>
 
-                    <p className="mt-2.5 text-sm text-[#615E57] dark:text-[#9E9B93] whitespace-pre-line leading-6">
+                    <p className="mt-3 text-sm text-[#45433E] dark:text-[#CFCBC2] whitespace-pre-line leading-6">
                       {p.blurb}
                     </p>
 
                     {p.images && (
                       <div className="mt-4 grid grid-cols-2 gap-2">
-                        {p.images.map((src, idx) => (
-                          <img
+                        {p.images.map((imgSrc, idx) => (
+                          <button
                             key={idx}
-                            src={src}
-                            alt={`${p.name} screenshot ${idx + 1}`}
-                            className="w-full h-36 sm:h-40 object-cover rounded-xl border border-[#E6E2D8] dark:border-[#262621]"
-                          />
+                            type="button"
+                            onClick={() =>
+                              setLightboxImage({
+                                src: imgSrc,
+                                alt: `${p.name} — Screenshot ${idx + 1}`,
+                              })
+                            }
+                            className="group relative overflow-hidden rounded-xl border border-[#E6E2D8] dark:border-[#262621] focus:outline-none"
+                          >
+                            <img
+                              src={imgSrc}
+                              alt={`${p.name} screenshot ${idx + 1}`}
+                              loading="lazy"
+                              className="w-full h-36 sm:h-40 object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                              <ZoomIn className="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                            </span>
+                          </button>
                         ))}
                       </div>
                     )}
 
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-5 flex flex-wrap gap-2">
                       {p.stack.map((t) => (
-                        <Chip key={t}>{t}</Chip>
+                        <Chip key={t} accent>{t}</Chip>
                       ))}
                     </div>
 
@@ -1052,10 +1170,10 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                           href={p.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#181815] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:text-[#0E0E0C] text-sm font-semibold hover:opacity-90 transition"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B85627] hover:bg-[#9A441C] dark:bg-[#D97742] dark:hover:bg-[#E58B58] text-white dark:text-[#0E0E0C] text-sm font-semibold transition-colors"
                         >
+                          <ExternalLink className="w-4 h-4" />
                           View Project
-                          <ArrowRight className="w-4 h-4" />
                         </a>
                       )}
                       {p.video && (
@@ -1063,10 +1181,10 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                           href={p.video}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#181815] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:text-[#0E0E0C] text-sm font-semibold hover:opacity-90 transition"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B85627] hover:bg-[#9A441C] dark:bg-[#D97742] dark:hover:bg-[#E58B58] text-white dark:text-[#0E0E0C] text-sm font-semibold transition-colors"
                         >
+                          <ExternalLink className="w-4 h-4" />
                           View Video
-                          <ArrowRight className="w-4 h-4" />
                         </a>
                       )}
                     </div>
@@ -1078,111 +1196,130 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
 
           {/* 3. Creativa Back-End */}
           {projectCategory === "creativa" && (
-            <Card>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <Card className="p-6 sm:p-8 border-[#B85627]/35 dark:border-[#D97742]/40">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#B85627]/12 dark:bg-[#D97742]/15 text-[#9A441C] dark:text-[#E6A37A] px-3 py-1 text-xs font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B85627] dark:bg-[#D97742]" />
+                    Creativa Hub Damanhour · Back-End Graduation Project
+                  </span>
+                  <h3 className="mt-3 text-xl sm:text-2xl font-bold text-[#181815] dark:text-[#F4F2ED]">
+                    Creativa_BackEnd Graduation Project
+                  </h3>
+                </div>
+
+                <a
+                  href="https://github.com/Mohamed-saeid2005/Creativa_BackEnd_graduation_project"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B85627] hover:bg-[#9A441C] dark:bg-[#D97742] dark:hover:bg-[#E58B58] text-white dark:text-[#0E0E0C] text-sm font-semibold transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                  GitHub Code
+                </a>
+              </div>
+
+              <p className="mt-4 text-sm sm:text-base text-[#45433E] dark:text-[#CFCBC2] leading-7">
+                A backend graduation project for a restaurant order management
+                system, including admin authentication, order management, and
+                new order creation workflows built using PHP.
+              </p>
+
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3">
                 {[
                   "/elantably_images/creativa_1.jpg",
                   "/elantably_images/creativa_2.jpg",
                   "/elantably_images/creativa_3.jpg",
-                ].map((src, idx) => (
-                  <div
+                ].map((imgSrc, idx) => (
+                  <button
                     key={idx}
-                    className="overflow-hidden rounded-xl border border-[#E6E2D8] dark:border-[#262621] bg-[#F7F5F0] dark:bg-[#10100E]"
+                    type="button"
+                    onClick={() =>
+                      setLightboxImage({
+                        src: imgSrc,
+                        alt: `Creativa Back-End — Screenshot ${idx + 1}`,
+                      })
+                    }
+                    className="group relative overflow-hidden rounded-xl border border-[#E6E2D8] dark:border-[#262621] bg-[#F7F5F0] dark:bg-[#10100E] focus:outline-none"
                   >
                     <img
-                      src={src}
+                      src={imgSrc}
                       alt={`Creativa BackEnd screenshot ${idx + 1}`}
-                      className="w-full h-52 object-cover"
+                      loading="lazy"
+                      className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                  </div>
+                    <span className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                      <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </span>
+                  </button>
                 ))}
               </div>
 
-              <div className="mt-6">
-                <h3 className="text-xl font-bold text-[#181815] dark:text-[#F4F2ED]">
-                  Creativa_BackEnd Graduation Project
-                </h3>
-                <p className="mt-2.5 text-sm sm:text-base text-[#45433E] dark:text-[#CFCBC2] leading-7">
-                  A backend graduation project for a restaurant order management
-                  system, including admin authentication, order management, and
-                  new order creation workflows built using PHP.
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Chip>PHP</Chip>
-                  <Chip>Back-End Development</Chip>
-                  <Chip>Restaurant Order Management</Chip>
-                </div>
-
-                <div className="mt-6">
-                  <a
-                    href="https://github.com/Mohamed-saeid2005/Creativa_BackEnd_graduation_project"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#181815] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:text-[#0E0E0C] text-sm font-semibold hover:opacity-90 transition"
-                  >
-                    <Github className="w-4 h-4" />
-                    View on GitHub
-                  </a>
-                </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Chip accent>PHP</Chip>
+                <Chip accent>Back-End Development</Chip>
+                <Chip accent>Restaurant Order Management</Chip>
               </div>
             </Card>
           )}
 
           {/* 4. Personal Portfolio Website */}
           {projectCategory === "portfolio" && (
-            <Card>
-              <h3 className="text-xl font-bold text-[#181815] dark:text-[#F4F2ED]">
-                {portfolioProject.name}
-              </h3>
-
-              <div className="mt-5 space-y-5">
+            <Card className="p-6 sm:p-8 border-[#B85627]/35 dark:border-[#D97742]/40">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h4 className="font-semibold text-sm text-[#B85627] dark:text-[#D97742]">
-                    Project Description
-                  </h4>
-                  <p className="mt-1.5 text-sm text-[#45433E] dark:text-[#CFCBC2] leading-7">
-                    {portfolioProject.description}
-                  </p>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#B85627]/12 dark:bg-[#D97742]/15 text-[#9A441C] dark:text-[#E6A37A] px-3 py-1 text-xs font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B85627] dark:bg-[#D97742]" />
+                    React & Tailwind CSS · Live on Vercel
+                  </span>
+                  <h3 className="mt-3 text-xl sm:text-2xl font-bold text-[#181815] dark:text-[#F4F2ED]">
+                    {portfolioProject.name}
+                  </h3>
                 </div>
 
-                <div>
-                  <h4 className="font-semibold text-sm text-[#B85627] dark:text-[#D97742]">
+                <a
+                  href={portfolioGithub}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B85627] hover:bg-[#9A441C] dark:bg-[#D97742] dark:hover:bg-[#E58B58] text-white dark:text-[#0E0E0C] text-sm font-semibold transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                  GitHub Code
+                </a>
+              </div>
+
+              <p className="mt-4 text-sm sm:text-base text-[#45433E] dark:text-[#CFCBC2] leading-7">
+                {portfolioProject.description}
+              </p>
+
+              <div className="mt-6 grid md:grid-cols-2 gap-4">
+                <div className="rounded-xl border border-[#E6E2D8] dark:border-[#262621] bg-[#FAF8F4] dark:bg-[#11110F] p-4">
+                  <h4 className="font-bold text-sm text-[#181815] dark:text-[#F4F2ED] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#B85627] dark:text-[#D97742] shrink-0" />
                     My Role
                   </h4>
-                  <p className="mt-1.5 text-sm text-[#45433E] dark:text-[#CFCBC2] leading-7">
+                  <p className="mt-2 text-xs sm:text-sm text-[#615E57] dark:text-[#9E9B93] leading-6">
                     {portfolioProject.role}
                   </p>
                 </div>
 
-                <div>
-                  <h4 className="font-semibold text-sm text-[#B85627] dark:text-[#D97742]">
+                <div className="rounded-xl border border-[#E6E2D8] dark:border-[#262621] bg-[#FAF8F4] dark:bg-[#11110F] p-4">
+                  <h4 className="font-bold text-sm text-[#181815] dark:text-[#F4F2ED] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#B85627] dark:text-[#D97742] shrink-0" />
                     Key Features
                   </h4>
-                  <ul className="mt-2 space-y-1.5 text-sm text-[#45433E] dark:text-[#CFCBC2] list-disc list-inside leading-6">
+                  <ul className="mt-2 space-y-1 text-xs sm:text-sm text-[#615E57] dark:text-[#9E9B93] list-disc list-inside leading-6">
                     {portfolioProject.features.map((feature) => (
                       <li key={feature}>{feature}</li>
                     ))}
                   </ul>
                 </div>
+              </div>
 
-                <div className="flex flex-wrap gap-2">
-                  {portfolioProject.technologies.map((tech) => (
-                    <Chip key={tech}>{tech}</Chip>
-                  ))}
-                </div>
-
-                <div className="pt-1">
-                  <a
-                    href={portfolioGithub}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#181815] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:text-[#0E0E0C] text-sm font-semibold hover:opacity-90 transition"
-                  >
-                    <Github className="w-4 h-4" />
-                    View on GitHub
-                  </a>
-                </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {portfolioProject.technologies.map((tech) => (
+                  <Chip key={tech} accent>{tech}</Chip>
+                ))}
               </div>
             </Card>
           )}
@@ -1216,8 +1353,8 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
               </div>
             </Card>
 
-            <Card className="flex flex-col">
-              <div className="w-10 h-10 rounded-xl bg-[#181815]/8 dark:bg-[#F4F2ED]/10 text-[#181815] dark:text-[#E6D5B8] flex items-center justify-center mb-4">
+            <Card className="flex flex-col border-[#B85627]/35 dark:border-[#D97742]/40">
+              <div className="w-10 h-10 rounded-xl bg-[#B85627]/12 dark:bg-[#D97742]/15 text-[#B85627] dark:text-[#D97742] flex items-center justify-center mb-4">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-lg text-[#181815] dark:text-[#F4F2ED]">
@@ -1230,12 +1367,12 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                 June – December 2025
               </p>
               <div className="mt-auto pt-5 flex flex-wrap items-center gap-2.5">
-                <Chip>Completed</Chip>
+                <Chip accent>Completed</Chip>
                 <a
                   href={dataAnalysisCertificate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#181815] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:text-[#0E0E0C] text-xs sm:text-sm font-semibold hover:opacity-90 transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B85627] hover:bg-[#9A441C] dark:bg-[#D97742] dark:hover:bg-[#E58B58] text-white dark:text-[#0E0E0C] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   View Certificate
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1243,8 +1380,8 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
               </div>
             </Card>
 
-            <Card className="flex flex-col">
-              <div className="w-10 h-10 rounded-xl bg-[#181815]/8 dark:bg-[#F4F2ED]/10 text-[#181815] dark:text-[#E6D5B8] flex items-center justify-center mb-4">
+            <Card className="flex flex-col border-[#B85627]/35 dark:border-[#D97742]/40">
+              <div className="w-10 h-10 rounded-xl bg-[#B85627]/12 dark:bg-[#D97742]/15 text-[#B85627] dark:text-[#D97742] flex items-center justify-center mb-4">
                 <Award className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-lg text-[#181815] dark:text-[#F4F2ED]">
@@ -1257,12 +1394,12 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                 35 Training Hours · September 15–20, 2026
               </p>
               <div className="mt-auto pt-5 flex flex-wrap items-center gap-2.5">
-                <Chip>Completed</Chip>
+                <Chip accent>Completed</Chip>
                 <a
                   href="https://drive.google.com/file/d/1ZQgWBaL__WCqUKCbRBy79EWxBmHq3YhK/view?usp=drivesdk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#181815] text-[#F7F5F0] dark:bg-[#F4F2ED] dark:text-[#0E0E0C] text-xs sm:text-sm font-semibold hover:opacity-90 transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B85627] hover:bg-[#9A441C] dark:bg-[#D97742] dark:hover:bg-[#E58B58] text-white dark:text-[#0E0E0C] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   View Certificate
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1295,6 +1432,23 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
                   >
                     {email}
                   </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#B85627] dark:text-[#D97742] hover:underline"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Copied!
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy email
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
             </Card>
@@ -1382,6 +1536,41 @@ The project included data cleaning, ETL, data modeling, and Power BI visualizati
           </div>
         </div>
       </footer>
+
+      {/* Full-Screen Image Lightbox */}
+      {lightboxImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightboxImage(null)}
+          className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full flex flex-col items-center"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              aria-label="Close preview"
+              className="absolute -top-12 right-0 inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 text-xs font-semibold transition-colors"
+            >
+              <X className="w-4 h-4" />
+              Close
+            </button>
+            <img
+              src={lightboxImage.src}
+              alt={lightboxImage.alt}
+              className="max-h-[82vh] w-auto max-w-full rounded-2xl border border-white/15 shadow-2xl object-contain"
+            />
+            {lightboxImage.alt && (
+              <p className="mt-3 text-xs sm:text-sm text-[#CFCBC2] text-center">
+                {lightboxImage.alt}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Floating Back-to-Top Button */}
       {showTopBtn && (
